@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Submit Announcement - [VCMIS] Preview</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&family=Open+Sans:wght@300;400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --bs-body-font-family: 'Open Sans', sans-serif;
+      --sidebar-width: 220px;
+      --topbar-height: 60px;
+      --color-primary: #4154f1;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      font-family: var(--bs-body-font-family);
+      background: #f6f9ff;
+      margin: 0;
+      font-size: .9rem;
+      color: #444;
+    }
+
+    /* ── Header ── */
+    #header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--topbar-height);
+      background: #fff;
+      box-shadow: 0 2px 20px rgba(1,41,112,.1);
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      z-index: 9997;
+      gap: 12px;
+    }
+    #header .logo {
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    #header .logo span { color: #012970; }
+    #header .search-bar {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    #header .search-bar .nav-icon { font-size: 1.1rem; color: #012970; cursor: pointer; }
+    .header-avatar {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: .85rem;
+    }
+
+    /* ── Sidebar ── */
+    #sidebar {
+      position: fixed;
+      top: var(--topbar-height);
+      left: 0;
+      width: var(--sidebar-width);
+      height: calc(100% - var(--topbar-height));
+      background: #fff;
+      box-shadow: 0 0 20px rgba(1,41,112,.1);
+      overflow-y: auto;
+      z-index: 9996;
+      padding: 10px 0;
+    }
+    #sidebar ul { list-style: none; padding: 0; margin: 0; }
+    #sidebar ul li a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      color: #4154f1;
+      text-decoration: none;
+      font-size: .875rem;
+      font-weight: 600;
+      transition: background .2s;
+    }
+    #sidebar ul li a:hover,
+    #sidebar ul li a.active { background: #f6f9ff; color: var(--color-primary); }
+    #sidebar ul li a i { font-size: 1rem; color: var(--color-primary); }
+    .sidebar-nav-heading {
+      font-size: .7rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #899bbd;
+      padding: 14px 18px 6px;
+      letter-spacing: .05em;
+    }
+
+    /* ── Main ── */
+    #main {
+      margin-left: var(--sidebar-width);
+      margin-top: var(--topbar-height);
+      padding: 20px 26px;
+    }
+
+    /* ── Page title ── */
+    .pagetitle h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #012970;
+      font-family: 'Nunito', sans-serif;
+      margin-bottom: 2px;
+    }
+    .pagetitle .breadcrumb { font-size: .8rem; }
+    .breadcrumb-item + .breadcrumb-item::before { color: #899bbd; }
+
+    /* ── Card ── */
+    .card {
+      border: none;
+      border-radius: 5px;
+      box-shadow: 0 0 30px rgba(1,41,112,.1);
+      margin-bottom: 24px;
+    }
+    .card-body { padding: 20px 28px; }
+    .card-title {
+      font-size: .95rem;
+      font-weight: 700;
+      color: #012970;
+      font-family: 'Nunito', sans-serif;
+      padding: 8px 0;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #eee;
+    }
+
+    /* ── Form ── */
+    .col-form-label { font-weight: 600; font-size: .875rem; color: #012970; }
+    .hint-box { font-size: .8rem; color: #6c757d; }
+    .form-control, .form-select {
+      border-radius: 4px;
+      border-color: #cfd5e3;
+      font-size: .875rem;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 .2rem rgba(65,84,241,.15);
+    }
+    .form-control[readonly] { background: #f8f9fa; }
+
+    /* ── Buttons ── */
+    .btn-primary { background: var(--color-primary); border-color: var(--color-primary); }
+    .btn-primary:hover { background: #2c3fd4; border-color: #2c3fd4; }
+
+    /* ── Table ── */
+    .table th {
+      font-size: .78rem;
+      font-weight: 700;
+      color: #012970;
+      background: #f6f9ff;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    .table td { font-size: .8rem; vertical-align: middle; }
+    .table-hover tbody tr:hover { background: #f1f4ff; }
+    .badge { font-size: .72rem; font-weight: 600; padding: .3em .55em; }
+    .dropdown-item { font-size: .825rem; }
+    .dropdown-item i { width: 16px; }
+    hr { border-color: #eee; }
+    .table-responsive { overflow-x: auto; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ HEADER ══════════════ -->
+<header id="header">
+  <a class="logo" href="#">
+    <i class="bi bi-person-arms-up"></i>
+    <span>VCMIS</span>
+  </a>
+  <div class="search-bar">
+    <i class="bi bi-bell nav-icon"></i>
+    <i class="bi bi-chat-left-text nav-icon"></i>
+    <div class="header-avatar">JA</div>
+  </div>
+</header>
+
+<!-- ══════════════ SIDEBAR ══════════════ -->
+<aside id="sidebar">
+  <ul>
+    <li class="sidebar-nav-heading">Main</li>
+    <li><a href="#"><i class="bi bi-grid"></i> Dashboard</a></li>
+    <li><a href="#"><i class="bi bi-people"></i> Membership</a></li>
+    <li><a href="#"><i class="bi bi-hand-index-thumb"></i> Prayer</a></li>
+    <li><a href="#" class="active"><i class="bi bi-megaphone"></i> Announcements</a></li>
+    <li class="sidebar-nav-heading">Admin</li>
+    <li><a href="#"><i class="bi bi-gear"></i> Settings</a></li>
+    <li><a href="#"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+  </ul>
+</aside>
+
+<!-- ══════════════ MAIN ══════════════ -->
+<main id="main">
+
+  <!-- Page title -->
+  <div class="pagetitle mb-3">
+    <h1>Announcements</h1>
+    <nav>
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="#">Home</a></li>
+        <li class="breadcrumb-item active">Submit Announcement</li>
+      </ol>
+    </nav>
+  </div>
+
+  <section class="section">
+
+    <!-- ══ FORM ROW ══ -->
+    <div class="row">
+      <div class="col-xl-8">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">Announcement Submission Form</h5>
+
+            <form id="announcementForm" class="needs-validation" novalidate>
+
+              <!-- PPCode -->
+              <div class="row mb-3">
+                <label class="col-md-4 col-lg-3 col-form-label">PPCode</label>
+                <div class="col-md-8 col-lg-9">
+                  <input class="form-control" type="text" value="AN202403060012" readonly>
+                  <div class="hint-box mt-1">Auto-generated announcement reference code.</div>
+                </div>
+              </div>
+
+              <!-- DateTime -->
+              <div class="row mb-3">
+                <label class="col-md-4 col-lg-3 col-form-label">Date &amp; Time</label>
+                <div class="col-md-8 col-lg-9">
+                  <input id="AnnouncementDateTime" name="AnnouncementDateTime" class="form-control" type="datetime-local" value="2026-03-06T09:00" required>
+                  <div class="invalid-feedback">Date and time is required.</div>
+                  <div class="hint-box mt-1">Date and time the announcement was submitted.</div>
+                </div>
+              </div>
+
+              <!-- Announcement Start -->
+              <div class="row mb-3">
+                <label class="col-md-4 col-lg-3 col-form-label">Announcement Start</label>
+                <div class="col-md-8 col-lg-9">
+                  <div class="input-group">
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="AnnouncementStartText"
+                      placeholder="YYYY-MM-DD"
+                      inputmode="numeric"
+                      pattern="^\d{4}-\d{2}-\d{2}$"
+                      required
+                    >
+                    <button class="btn btn-outline-secondary" type="button" id="btnStartPicker" aria-label="Open date picker">
+                      <i class="bi bi-calendar3"></i>
+                    </button>
+                  </div>
+                  <input type="date" class="form-control d-none" id="AnnouncementStartPicker">
+                  <input type="hidden" name="AnnouncementStart" id="AnnouncementStart">
+                  <div class="invalid-feedback">Announcement start date is required (YYYY-MM-DD).</div>
+                  <div class="hint-box mt-1">Date when this announcement becomes active.</div>
+                </div>
+              </div>
+
+              <!-- Announcement Stop -->
+              <div class="row mb-3">
+                <label class="col-md-4 col-lg-3 col-form-label">Announcement Stop</label>
+                <div class="col-md-8 col-lg-9">
+                  <div class="input-group">
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="AnnouncementStopText"
+                      placeholder="YYYY-MM-DD"
+                      inputmode="numeric"
+                      pattern="^\d{4}-\d{2}-\d{2}$"
+                      required
+                    >
+                    <button class="btn btn-outline-secondary" type="button" id="btnStopPicker" aria-label="Open date picker">
+                      <i class="bi bi-calendar3"></i>
+                    </button>
+                  </div>
+                  <input type="date" class="form-control d-none" id="AnnouncementStopPicker">
+                  <input type="hidden" name="AnnouncementStop" id="AnnouncementStop">
+                  <div class="invalid-feedback">Announcement stop date is required (YYYY-MM-DD).</div>
+                  <div class="hint-box mt-1">Date when this announcement expires.</div>
+                </div>
+              </div>
+
+              <hr>
+
+              <!-- Announcement Headline -->
+              <div class="row mb-3">
+                <label class="col-md-4 col-lg-3 col-form-label">Announcement Headline</label>
+                <div class="col-md-8 col-lg-9">
+                  <input id="AnnouncementHeadline" name="AnnouncementHeadline" class="form-control" type="text" maxlength="255" required autocomplete="off" placeholder="Enter a short, clear headline…">
+                  <div class="invalid-feedback">Announcement headline is required.</div>
+                  <div class="hint-box mt-1">A brief title summarising the announcement.</div>
+                </div>
+              </div>
+
+              <!-- Announcement Details -->
+              <div class="row mb-3">
+                <label class="col-md-4 col-lg-3 col-form-label">Announcement Details</label>
+                <div class="col-md-8 col-lg-9">
+                  <textarea id="AnnouncementDetails" name="AnnouncementDetails" class="form-control" rows="5" required placeholder="Provide the full announcement details…"></textarea>
+                  <div class="invalid-feedback">Announcement details are required.</div>
+                  <div class="hint-box mt-1">Full body text of the announcement.</div>
+                </div>
+              </div>
+
+              <!-- Remarks -->
+              <div class="row mb-4">
+                <label class="col-md-4 col-lg-3 col-form-label">Remarks</label>
+                <div class="col-md-8 col-lg-9">
+                  <textarea id="Remarks" name="Remarks" class="form-control" rows="3" placeholder="Optional additional notes…"></textarea>
+                  <div class="hint-box mt-1">Optional additional remarks or notes.</div>
+                </div>
+              </div>
+
+              <input type="hidden" name="form_id" value="1166071">
+
+              <div class="text-center">
+                <button type="submit" class="btn btn-primary">Submit Announcement</button>
+                <button type="reset" class="btn btn-secondary ms-2">Clear</button>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- END FORM ROW -->
+
+    <!-- ══ TABLE ROW ══ -->
+    <div class="row">
+      <div class="col-12">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">Announcement Records</h5>
+
+            <div class="table-responsive">
+              <table class="table table-bordered table-hover table-sm align-middle" id="announcementTable">
+                <thead>
+                  <tr>
+                    <th>PPCode</th>
+                    <th>Date &amp; Time</th>
+                    <th>Start Date</th>
+                    <th>Stop Date</th>
+                    <th>Headline</th>
+                    <th>Details</th>
+                    <th>Remarks</th>
+                    <th>Reviewed<br><small class="fw-normal text-muted">(Yes/No)</small></th>
+                    <th>Reviewed By</th>
+                    <th>Reviewed Time</th>
+                    <th>Approved<br><small class="fw-normal text-muted">(Yes/No)</small></th>
+                    <th>Approved By</th>
+                    <th>Approved Time</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+
+                  <!-- Row 1 – Approved -->
+                  <tr>
+                    <td><small>AN202403060001</small></td>
+                    <td><small>2026-03-01 08:00</small></td>
+                    <td><small>2026-03-08</small></td>
+                    <td><small>2026-03-15</small></td>
+                    <td>Sunday Service Time Change</td>
+                    <td>
+                      <span title="Sunday service will now begin at 8:00 AM instead of 9:00 AM effective 8th March." style="cursor:help;border-bottom:1px dotted #aaa;">
+                        Sunday service will now begin at 8:00 AM…
+                      </span>
+                    </td>
+                    <td><small>—</small></td>
+                    <!-- Reviewed -->
+                    <td class="text-center"><span class="badge bg-success">Yes</span></td>
+                    <td><small>Elder Mensah</small></td>
+                    <td><small>2026-03-01 09:30</small></td>
+                    <!-- Approved -->
+                    <td class="text-center"><span class="badge bg-success">Yes</span></td>
+                    <td><small>Pastor Amo</small></td>
+                    <td><small>2026-03-01 11:00</small></td>
+                    <!-- Status -->
+                    <td class="text-center"><span class="badge bg-primary">Approved</span></td>
+                    <!-- Action -->
+                    <td class="text-center">
+                      <div class="dropdown">
+                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">Action</button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                          <li><a class="dropdown-item" href="#"><i class="bi bi-eye me-2"></i>View</a></li>
+                          <li><a class="dropdown-item" href="#"><i class="bi bi-pencil me-2"></i>Edit</a></li>
+                          <li><a class="dropdown-item" href="#"><i class="bi bi-check2-circle me-2"></i>Mark Reviewed</a></li>
+                          <li><a class="dropdown-item" href="#"><i class="bi bi-shield-check me-2"></i>Approve</a></li>
+                          <li><hr class="dropdown-divider"></li>
+                          <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-trash me-2"></i>Delete</a></li>
+                        </ul>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Row 2 – Reviewed -->
+                  <tr>
+                    <td><small>AN202403060002</small></td>
+                    <td><small>2026-03-02 10:15</small></td>
+                    <td><small>2026-03-10</small></td>
+                    <td><small>2026-03-17</small></td>
+                    <td>Youth Camp Registration Open</td>
+                    <td>
+                      <span title="Registration for the annual Youth Camp is now open. Deadline is 7th March." style="cursor:help;border-bottom:1px dotted #aaa;">
+                        Registration for the annual Youth Camp is…
+                      </span>
+                    </td>
+                    <td><small>Deadline: 7th Mar</small></td>
+                    <!-- Reviewed -->
+                    <td class="text-center"><span class="badge bg-success">Yes</span></td>
+                    <td><small>Elder Boateng</small></td>
+                    <td><small>2026-03-02 11:00</small></td>
+                    <!-- Approved -->
+                    <td class="text-center"><span class="badge bg-secondary">No</span></td>
+                    <td><small>—</small></td>
+                    <td><small>—</small></td>
+                    <!-- Status -->
+                    <td class="text-center"><span class="badge bg-warning text-dark">Reviewed</span></td>
+                    <!-- Action -->
+                    <td class="text-center">
+                      <div class="dropdown">
+                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">Action</button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                          <li><a class="dropdown-item" href="#"><i class="bi bi-eye me-2"></i>View</a></li>
+                          <li><a class="dropdown-item" href="#"><i class="bi bi-pencil me-2"></i>Edit</a></li>
+                          <li><a class="dropdown-item" href="#"><i class="bi bi-check2-circle me-2"></i>Mark Reviewed</a></li>
+                          <li><a class="dropdown-item" href="#"><i class="bi bi-shield-check me-2"></i>Approve</a></li>
+                          <li><hr class="dropdown-divider"></li>
+                          <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-trash me-2"></i>Delete</a></li>
+                        </ul>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Row 3 – Pending -->
+                  <tr>
+                    <td><small>AN202403060003</small></td>
+                    <td><small>2026-03-03 14:00</small></td>
+                    <td><small>2026-03-12</small></td>
+                    <td><small>2026-03-19</small></td>
+                    <td>Women's Fellowship Meeting</td>
+                    <td>
+                      <span title="The Women's Fellowship meeting will be held on Saturday 14th March at 3:00 PM in the main hall." style="cursor:help;border-bottom:1px dotted #aaa;">
+                        Women's Fellowship meeting — Saturday…
+                      </span>
+                    </td>
+                    <td><small>Main hall</small></td>
+                    <!-- Reviewed -->
+                    <td class="text-center"><span class="badge bg-secondary">No</span></td>
+                    <td><small>—</small></td>
+                    <td><small>—</small></td>
+                    <!-- Approved -->
+                    <td class="text-center"><span class="badge bg-secondary">No</span></td>
+                    <td><small>—</small></td>
+                    <td><small>—</small></td>
+                    <!-- Status -->
+                    <td class="text-center"><span class="badge bg-secondary">Pending</span></td>
+                    <!-- Action -->
+                    <td class="text-center">
+                      <div class="dropdown">
+                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">Action</button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                          <li><a class="dropdown-item" href="#"><i class="bi bi-eye me-2"></i>View</a></li>
+                          <li><a class="dropdown-item" href="#"><i class="bi bi-pencil me-2"></i>Edit</a></li>
+                          <li><a class="dropdown-item" href="#"><i class="bi bi-check2-circle me-2"></i>Mark Reviewed</a></li>
+                          <li><a class="dropdown-item" href="#"><i class="bi bi-shield-check me-2"></i>Approve</a></li>
+                          <li><hr class="dropdown-divider"></li>
+                          <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-trash me-2"></i>Delete</a></li>
+                        </ul>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Row 4 – Pending -->
+                  <tr>
+                    <td><small>AN202403060004</small></td>
+                    <td><small>2026-03-05 09:00</small></td>
+                    <td><small>2026-03-15</small></td>
+                    <td><small>2026-03-22</small></td>
+                    <td>Building Fund Drive</td>
+                    <td>
+                      <span title="The church building fund drive begins this month. All members are encouraged to contribute." style="cursor:help;border-bottom:1px dotted #aaa;">
+                        Church building fund drive begins…
+                      </span>
+                    </td>
+                    <td><small>—</small></td>
+                    <!-- Reviewed -->
+                    <td class="text-center"><span class="badge bg-secondary">No</span></td>
+                    <td><small>—</small></td>
+                    <td><small>—</small></td>
+                    <!-- Approved -->
+                    <td class="text-center"><span class="badge bg-secondary">No</span></td>
+                    <td><small>—</small></td>
+                    <td><small>—</small></td>
+                    <!-- Status -->
+                    <td class="text-center"><span class="badge bg-secondary">Pending</span></td>
+                    <!-- Action -->
+                    <td class="text-center">
+                      <div class="dropdown">
+                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">Action</button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                          <li><a class="dropdown-item" href="#"><i class="bi bi-eye me-2"></i>View</a></li>
+                          <li><a class="dropdown-item" href="#"><i class="bi bi-pencil me-2"></i>Edit</a></li>
+                          <li><a class="dropdown-item" href="#"><i class="bi bi-check2-circle me-2"></i>Mark Reviewed</a></li>
+                          <li><a class="dropdown-item" href="#"><i class="bi bi-shield-check me-2"></i>Approve</a></li>
+                          <li><hr class="dropdown-divider"></li>
+                          <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-trash me-2"></i>Delete</a></li>
+                        </ul>
+                      </div>
+                    </td>
+                  </tr>
+
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- END TABLE ROW -->
+
+  </section>
+</main>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// =================== Date combo (type + picker) ===================
+function wireDateCombo(textId, pickerId, submitId, buttonId) {
+  var text   = document.getElementById(textId);
+  var picker = document.getElementById(pickerId);
+  var submit = document.getElementById(submitId);
+  var btn    = document.getElementById(buttonId);
+  if (!text || !picker || !submit) return;
+
+  var re = /^\d{4}-\d{2}-\d{2}$/;
+
+  text.addEventListener('input', function () {
+    var v = text.value.trim();
+    submit.value = re.test(v) ? v : '';
+    if (re.test(v)) picker.value = v;
+  });
+
+  picker.addEventListener('change', function () {
+    submit.value = picker.value;
+    text.value   = picker.value;
+  });
+
+  if (btn) {
+    btn.addEventListener('click', function () {
+      picker.classList.remove('d-none');
+      try { picker.showPicker(); } catch(e) { picker.focus(); picker.click(); }
+      setTimeout(function () { picker.classList.add('d-none'); }, 350);
+    });
+  }
+}
+
+// =================== Stop date must be >= Start date ===================
+function validateDateRange() {
+  var start  = document.getElementById('AnnouncementStart').value;
+  var stop   = document.getElementById('AnnouncementStop').value;
+  var stopTxt = document.getElementById('AnnouncementStopText');
+
+  if (start && stop && stop < start) {
+    stopTxt.setCustomValidity('Stop date must be on or after the start date.');
+  } else {
+    stopTxt.setCustomValidity('');
+  }
+}
+
+// =================== Bootstrap validation ===================
+(function () {
+  'use strict';
+  var form = document.getElementById('announcementForm');
+  if (!form) return;
+  form.addEventListener('submit', function (e) {
+    validateDateRange();
+    if (!form.checkValidity()) { e.preventDefault(); e.stopPropagation(); }
+    form.classList.add('was-validated');
+  }, false);
+})();
+
+// =================== Init ===================
+document.addEventListener('DOMContentLoaded', function () {
+  wireDateCombo('AnnouncementStartText', 'AnnouncementStartPicker', 'AnnouncementStart', 'btnStartPicker');
+  wireDateCombo('AnnouncementStopText',  'AnnouncementStopPicker',  'AnnouncementStop',  'btnStopPicker');
+
+  document.getElementById('AnnouncementStart').addEventListener('change', validateDateRange);
+  document.getElementById('AnnouncementStop').addEventListener('change', validateDateRange);
+});
+</script>
+
+</body>
+</html>
